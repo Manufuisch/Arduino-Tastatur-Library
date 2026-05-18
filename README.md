@@ -127,9 +127,6 @@ The internal state machine performs the following steps:
 4. Detect pressed key
 5. Translate key value
 
-## 📚 Documentation
-Detailed API documentation will be added soon.
-
 ## 👨‍💻 Author
 Emanuel Fischer
 

@@ -22,9 +22,7 @@ Die Bibliothek wurde für schnelle Scanzyklen optimiert
 
 ## 📦 Installation
 1. Repository herunterladen oder klonen
-'''bash
 (git clone https://github.com/Manufuisch/Tastatur-Arduino-Library.git)
-'''
 3. Ordner in das Arduino-libraries Verzeichnis kopieren
 4. Arduino IDE neu starten
 
@@ -38,13 +36,14 @@ Der Ablauf erfolgt über eine interne Zustandsmaschine:
 5. Taste übersetzen
 
 🔤 ASCII-Zuordnung
-Taste	 ASCII
-  +    	 43
-  -	     45
-  *	     42
-  /	     47
-  =	     61
-  ,	     44
+| Taste | ASCII |
+| --- | --- |
+|  +  | 43 |
+|  -	| 45 |
+|  *	| 42 |
+|  /	| 47 |
+|  =	| 61 |
+|  ,	| 44 |
 
 ##  📚 Dokumentation
 Eine ausführliche API-Dokumentation folgt.

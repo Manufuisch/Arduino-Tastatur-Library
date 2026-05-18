@@ -9,8 +9,6 @@ Tastatur::Tastatur(byte Mikrocontroller, byte PINSAngeschlossen, byte a, byte b,
 
   const byte Arduino_UnoPinMenge = 20;
   const byte Arduino_Mega2560PinMenge = 60;
-  const byte ESP32_Wroom32PinMenge = 28;
-  const byte ESP32_S3PinMenge = 45;
 
   const uint8_t MAX_PINS_Mikrocontroller = 60;
   const uint8_t MAX_NichtAngeschlossenePins = 45;
@@ -26,12 +24,6 @@ Tastatur::Tastatur(byte Mikrocontroller, byte PINSAngeschlossen, byte a, byte b,
       break;
     case 2:  //Arduino Mega 2560
       Mikrocontroller_PINS = Arduino_Mega2560PinMenge;
-      break;
-    case 3:  //ESP32-Wroom-32
-      Mikrocontroller_PINS = ESP32_Wroom32PinMenge;
-      break;
-    case 4:  //ESP32-S3
-      Mikrocontroller_PINS = ESP32_S3PinMenge;
       break;
   }
 

@@ -1,4 +1,4 @@
-name=Tastatur
+name=Tastatur   
 version=2.0.0
 author=Emanuel Fischer
 maintainer=Emanuel Fischer

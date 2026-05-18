@@ -65,7 +65,7 @@ void loop() {
     if(Taster <=10){
       Serial.println(Taster);}
     else{
-       // Zeichen werden als ASCII-Code ausgegeben
+       // Zeichen werden als [ASCII-Code](Arduino_Tastatur/README.md) ausgegeben
       Serial.println((char)Taster);}
     lastTaster = Taster;
   }

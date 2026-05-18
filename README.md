@@ -37,7 +37,7 @@ Die Bibliothek wurde für schnelle Scanzyklen optimiert
 Tastatur Tastatur_1 (
 1,    // Mikrocontroller (1 = Uno)
 17,  // Anzahl angeschlossener Pins
-//Pins, welche an Taster angeschlossen sind.
+// Pins der Tastenmatrix
 A5, A4, A3, A2, 
 A1, A0, 12,  7,
  6,  5,  4,  3,
@@ -56,21 +56,35 @@ void setup() {
 }
 
 void loop() {
-//Taster Auslesen
+  // Tastermatrix auslesen
   Tastatur_1.Tasterloop();
 
   Taster = Tastatur_1.Tasteausgeben();
+  // Nur bei Änderung ausgeben
   if (Taster != lastTaster) {
+  // Zahlen direkt ausgeben
     if(Taster <=10){
       Serial.println(Taster);}
     else{
-       // Zeichen werden als ASCII-Code ausgegeben
+      Die Sonderzeichen werden als ASCII-Werte zurückgegeben und müssen für die serielle Ausgabe in `char` umgewandelt werden.
       Serial.println((char)Taster);}
     lastTaster = Taster;
   }
 }
 
 ````
+
+## 🔌 Taster-Zuordnung
+
+Die Initialisierung der Taster beginnt unten rechts.
+
+Die Pins werden:
+1. von rechts nach links eingetragen
+2. anschließend eine Reihe nach oben gewechselt
+
+Die roten Pfeile im Bild zeigen die Reihenfolge der Übergabeparameter.
+
+<img width="593" height="790" alt="image" src="https://github.com/user-attachments/assets/62b927a2-4c65-43bf-a83e-02609ca0b91c" />
 
 ## 🧠 Funktionsweise
 Die Bibliothek verwendet direkten AVR-Portzugriff zur schnellen Erkennung von Tastenzuständen.

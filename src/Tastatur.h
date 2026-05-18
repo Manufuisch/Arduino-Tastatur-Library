@@ -2,6 +2,7 @@
 #ifndef Tastatur_h
 #define Tastatur_h
 
+#include <Arduino.h>
 /*
 ------------------------------------------------------------
 Tastatur Bibliothek

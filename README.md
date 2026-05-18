@@ -1,51 +1,54 @@
-# ⌨️Arduino-Tastatur-Library
+# ⌨️ Arduino-Tastatur-Library
 
-Eine performante Arduino-Bibliothek zur Ansteuerung einer 5x4 Tastenmatrix mit:
-- direktem AVR-Portzugriff
-- softwarebasierter Entprellung
-- Zustandsautomat (State Machine)
-- ASCII-Übersetzung der Tastenwerte
-Die Bibliothek wurde für schnelle Scanzyklen optimiert
-(~30,5 ms pro Zyklus).
+A high-performance Arduino library for controlling a 5x4 keypad matrix with:
+- direct AVR port access
+- software debouncing
+- finite state machine (State Machine)
+- ASCII translation of key values
+
+The library was optimized for fast scan cycles  
+(~30.5 ms per cycle).
 
 ## ✨ Features
-- ⚡ Direkter Registerzugriff (PINB, PINC, PIND)
-- 🔧 Software-Entprellung
-- 🧠 Zustandsautomat zur Ablaufsteuerung
-- 🔤 Übersetzung der Tasten in ASCII-Werte
-- 📟 Unterstützung mehrerer AVR-Boards
-- 🧩 Frei anpassbares Tastaturlayout
+- ⚡ Direct register access (`PINB`, `PINC`, `PIND`)
+- 🔧 Software debouncing
+- 🧠 State machine for process control
+- 🔤 Translation of key presses into ASCII values
+- 📟 Support for multiple AVR boards
+- 🧩 Fully customizable keypad layout
 
-## ✅ Unterstützte Boards
+## ✅ Supported Boards
 - Arduino Uno
 - Arduino Mega 2560
 
 ## 📦 Installation
-1. Repository herunterladen oder klonen
-````
-(git clone https://github.com/Manufuisch/Tastatur-Arduino-Library.git)
-````
-3. Ordner in das Arduino-libraries Verzeichnis kopieren
-4. Arduino IDE neu starten
+1. Download or clone the repository
 
-## 🚀 Beispiel
+```bash
+git clone https://github.com/Manufuisch/Tastatur-Arduino-Library.git
+```
 
-### Aufbau:
+2. Copy the folder into the Arduino `libraries` directory  
+3. Restart the Arduino IDE
+
+## 🚀 Example
+
+### Setup:
 <img width="1948" height="1197" alt="image" src="https://github.com/user-attachments/assets/1a2e489a-de11-4b2f-ad8d-8c65697517e6" />
 
-### Schaltplan:
+### Circuit Diagram:
 <img width="1501" height="1163" alt="image" src="https://github.com/user-attachments/assets/5ae4fbbe-3421-4f26-9538-d0dfe81f70e1" />
-
 
 ```cpp
 
 #include "Tastatur.h"
 
 Tastatur Tastatur_1 (
-1,    // Mikrocontroller (1 = Uno)
-17,  // Anzahl angeschlossener Pins
-// Pins der Tastenmatrix
-A5, A4, A3, A2, 
+1,    // Microcontroller (1 = Uno)
+17,  // Number of connected pins
+
+// Keypad matrix pins
+A5, A4, A3, A2,
 A1, A0, 12,  7,
  6,  5,  4,  3,
  2, 10, 11,  9,
@@ -63,60 +66,72 @@ void setup() {
 }
 
 void loop() {
-  // Tastermatrix auslesen
+
+  // Read keypad matrix
   Tastatur_1.Tasterloop();
 
   Taster = Tastatur_1.Tasteausgeben();
-  // Nur bei Änderung ausgeben
+
+  // Print only on state change
   if (Taster != lastTaster) {
-  // Zahlen direkt ausgeben
+
+    // Print numbers directly
     if(Taster <=10){
-      Serial.println(Taster);}
+      Serial.println(Taster);
+    }
+
     else{
-      //Die Sonderzeichen werden als ASCII-Werte zurückgegeben und müssen für die serielle Ausgabe in `char` umgewandelt werden.
-      Serial.println((char)Taster);}
+
+      // Special characters are returned as ASCII values
+      // and must be converted to char for serial output
+      Serial.println((char)Taster);
+    }
+
     lastTaster = Taster;
   }
 }
 
-````
+```
 
-## 🔌 Taster-Zuordnung
+## 🔌 Key Assignment
 
-Die Initialisierung der Taster beginnt unten rechts.
+Key initialization starts at the bottom right corner.
 
-Die Pins werden:
-1. von rechts nach links eingetragen
-2. anschließend eine Reihe nach oben gewechselt
+The pins are assigned:
+1. from right to left
+2. then one row upward
 
-Die roten Pfeile im Bild zeigen die Reihenfolge der Übergabeparameter.
+The red arrows in the image show the order of the constructor parameters.
 
 <img width="593" height="790" alt="image" src="https://github.com/user-attachments/assets/62b927a2-4c65-43bf-a83e-02609ca0b91c" />
 
-## 🔤 ASCII-Zuordnung
-| Taste | ASCII |
+## 🔤 ASCII Mapping
+
+| Key | ASCII |
 | --- | --- |
 |  +  | 43 |
-|  -	| 45 |
-|  *	| 42 |
-|  /	| 47 |
-|  =	| 61 |
-|  ,	| 44 |
+|  -  | 45 |
+|  *  | 42 |
+|  /  | 47 |
+|  =  | 61 |
+|  ,  | 44 |
 
-## 🧠 Funktionsweise
-Die Bibliothek verwendet direkten AVR-Portzugriff zur schnellen Erkennung von Tastenzuständen.
-Der Ablauf erfolgt über eine interne Zustandsmaschine:
-1. Ports auslesen
-2. Entprellen
-3. Tastenzustand prüfen
-4. Gedrückte Taste erkennen
-5. Taste übersetzen
+## 🧠 Functionality
 
-##  📚 Dokumentation
-Eine ausführliche API-Dokumentation folgt.
+The library uses direct AVR port access for fast keypad state detection.
 
-## 👨‍💻 Autor
+The internal state machine performs the following steps:
+1. Read ports
+2. Debounce inputs
+3. Check key states
+4. Detect pressed key
+5. Translate key value
+
+## 📚 Documentation
+Detailed API documentation will be added soon.
+
+## 👨‍💻 Author
 Emanuel Fischer
 
-## 📄 Lizenz
+## 📄 License
 MIT License

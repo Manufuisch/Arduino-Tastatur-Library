@@ -1,5 +1,5 @@
 name=Tastatur   
-version=2.0.0
+version=2.0.0 
 author=Emanuel Fischer
 maintainer=Emanuel Fischer
 sentence=Arduino library implements a 5x4 keypad matrix with direct AVR port access and software-based debouncing.

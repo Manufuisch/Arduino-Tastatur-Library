@@ -22,7 +22,9 @@ Die Bibliothek wurde für schnelle Scanzyklen optimiert
 
 ## 📦 Installation
 1. Repository herunterladen oder klonen
-````bash (git clone https://github.com/Manufuisch/Tastatur-Arduino-Library.git) ````
+````
+(git clone https://github.com/Manufuisch/Tastatur-Arduino-Library.git)
+````
 3. Ordner in das Arduino-libraries Verzeichnis kopieren
 4. Arduino IDE neu starten
 

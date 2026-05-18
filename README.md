@@ -93,15 +93,6 @@ Die roten Pfeile im Bild zeigen die Reihenfolge der Übergabeparameter.
 
 <img width="593" height="790" alt="image" src="https://github.com/user-attachments/assets/62b927a2-4c65-43bf-a83e-02609ca0b91c" />
 
-## 🧠 Funktionsweise
-Die Bibliothek verwendet direkten AVR-Portzugriff zur schnellen Erkennung von Tastenzuständen.
-Der Ablauf erfolgt über eine interne Zustandsmaschine:
-1. Ports auslesen
-2. Entprellen
-3. Tastenzustand prüfen
-4. Gedrückte Taste erkennen
-5. Taste übersetzen
-
 ## 🔤 ASCII-Zuordnung
 | Taste | ASCII |
 | --- | --- |
@@ -111,6 +102,15 @@ Der Ablauf erfolgt über eine interne Zustandsmaschine:
 |  /	| 47 |
 |  =	| 61 |
 |  ,	| 44 |
+
+## 🧠 Funktionsweise
+Die Bibliothek verwendet direkten AVR-Portzugriff zur schnellen Erkennung von Tastenzuständen.
+Der Ablauf erfolgt über eine interne Zustandsmaschine:
+1. Ports auslesen
+2. Entprellen
+3. Tastenzustand prüfen
+4. Gedrückte Taste erkennen
+5. Taste übersetzen
 
 ##  📚 Dokumentation
 Eine ausführliche API-Dokumentation folgt.

@@ -32,6 +32,45 @@ Die Bibliothek wurde für schnelle Scanzyklen optimiert
 
 ```cpp
 
+#include "Tastatur.h"
+
+//                   Mikrocontroller: Nr.1 (Arduino UNO), Anzahl Angeschlossener Pins: 17, Taster werden pro X-Achse jeweils von rechts nach links initialisiert(start der ersten Reihe ganz unten);
+Tastatur Tastatur_1 (
+1,    // Mikrocontroller (1 = Uno)
+17,  // Anzahl angeschlossener Pins
+//Pins, welche an Taster angeschlossen sind.
+A5, A4, A3, A2, 
+A1, A0, 12,  7,
+ 6,  5,  4,  3,
+ 2, 10, 11,  9,
+ 8
+);
+
+byte Taster = 0;
+
+byte lastTaster = 0;
+
+void setup() {
+
+  Serial.begin(9600);
+
+}
+
+void loop() {
+//Taster Auslesen
+  Tastatur_1.Tasterloop();
+
+  Taster = Tastatur_1.Tasteausgeben();
+  if (Taster != lastTaster) {
+    if(Taster <=10){
+      Serial.println(Taster);}
+    else{
+       // Zeichen werden als ASCII-Code ausgegeben
+      Serial.println((char)Taster);}
+    lastTaster = Taster;
+  }
+}
+
 ````
 
 ## 🧠 Funktionsweise

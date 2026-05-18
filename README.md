@@ -25,7 +25,7 @@ The library was optimized for fast scan cycles
 1. Download or clone the repository
 
 ```bash
-git clone https://github.com/Manufuisch/Tastatur-Arduino-Library.git
+git clone https://github.com/Manufuisch/Arduino-Taster-Library.git
 ```
 
 2. Copy the folder into the Arduino `libraries` directory  

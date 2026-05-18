@@ -73,7 +73,7 @@ void loop() {
     if(Taster <=10){
       Serial.println(Taster);}
     else{
-      Die Sonderzeichen werden als ASCII-Werte zurückgegeben und müssen für die serielle Ausgabe in `char` umgewandelt werden.
+      //Die Sonderzeichen werden als ASCII-Werte zurückgegeben und müssen für die serielle Ausgabe in `char` umgewandelt werden.
       Serial.println((char)Taster);}
     lastTaster = Taster;
   }

@@ -102,7 +102,7 @@ Der Ablauf erfolgt über eine interne Zustandsmaschine:
 4. Gedrückte Taste erkennen
 5. Taste übersetzen
 
-🔤 ASCII-Zuordnung
+## 🔤 ASCII-Zuordnung
 | Taste | ASCII |
 | --- | --- |
 |  +  | 43 |

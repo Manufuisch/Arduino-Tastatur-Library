@@ -30,6 +30,13 @@ Die Bibliothek wurde für schnelle Scanzyklen optimiert
 
 ## 🚀 Beispiel
 
+### Aufbau:
+<img width="1948" height="1197" alt="image" src="https://github.com/user-attachments/assets/1a2e489a-de11-4b2f-ad8d-8c65697517e6" />
+
+### Schaltplan:
+<img width="1501" height="1163" alt="image" src="https://github.com/user-attachments/assets/5ae4fbbe-3421-4f26-9538-d0dfe81f70e1" />
+
+
 ```cpp
 
 #include "Tastatur.h"

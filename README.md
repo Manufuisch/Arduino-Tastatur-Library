@@ -7,7 +7,7 @@ A high-performance Arduino library for controlling a 5x4 keypad matrix with:
 - ASCII translation of key values
 
 The library was optimized for fast scan cycles  
-(~30.5 ms per cycle).
+(~30 - 33 ms per cycle).
 
 ## ✨ Features
 - ⚡ Direct register access (`PINB`, `PINC`, `PIND`)

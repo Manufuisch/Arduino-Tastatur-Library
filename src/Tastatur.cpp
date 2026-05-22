@@ -198,17 +198,18 @@ void Tastatur::Gedrueckt(void) {
   uint8_t PruefMaske = 0b1;
   bool Gefunden = false;
 
-  const byte MaxPinsProPort = 9;
-  const byte LetzterBitPortC = 7;
-  const byte LetzterBitPortB = 13;
+  const byte MaxPinsProPort = 8;
+  const byte LetzterBitPortB = 7;
+  const byte LetzterBitPortC = 13;
 
   for (int i = 1; Gefunden == false && i <= MaxPinsProPort; i++) {
     if (PruefMaske & PortEntprell_Array[PortGedrueckt]) {
       Gefunden = false;
-    } else {
-      if (PortGedrueckt == B) PinGedrueckt = i + LetzterBitPortC;
-      if (PortGedrueckt == D) PinGedrueckt = i - 1;
-      if (PortGedrueckt == C) PinGedrueckt = i + LetzterBitPortB;
+    } else { 
+      if (PortGedrueckt == B) {if(i>=7){i=6;}PinGedrueckt = i + LetzterBitPortB;}
+      if (PortGedrueckt == D) {if(i>=9&&i<=14){i=8;}PinGedrueckt = i- 1;}
+      if (PortGedrueckt == C) {if(i>=8){i=6;} PinGedrueckt = i + LetzterBitPortC;}
+  
       Gefunden = true;
     }
     PruefMaske = BitPruefer << i;

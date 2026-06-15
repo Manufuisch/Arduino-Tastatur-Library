@@ -70,6 +70,7 @@ void loop() {
   // Read keypad matrix
   Tastatur_1.Tasterloop();
 
+ // Read last pressed button
   Taster = Tastatur_1.Tasteausgeben();
 
   // Print only on state change
